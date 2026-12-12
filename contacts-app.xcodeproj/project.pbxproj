@@ -14,7 +14,7 @@
 		B4B55DE130CDCFD800D1552B /* Exceptions for "contacts-app" folder in "contacts-app" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				Resources/Info.plist,
 			);
 			target = B4B55DCE30CDCFD600D1552B /* contacts-app */;
 		};
