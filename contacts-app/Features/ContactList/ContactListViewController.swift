@@ -14,6 +14,7 @@ class ContactListViewController: UITableViewController {
     
     // MARK: - Callbacks
     var onContactAction: ((_ action: ContactAction) -> Void)?
+    var onSelectContact: ((_ contactID: Int) -> Void)?
     
     // MARK: - Initialization
     init(viewModel: ContactListViewModel) {
@@ -28,7 +29,6 @@ class ContactListViewController: UITableViewController {
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .yellow
         setupNavigationItem()
         setupTableView()
         bindViewModel()
@@ -68,6 +68,7 @@ class ContactListViewController: UITableViewController {
         guard let contactCell = cell as? ContactCell, let contact = viewModel.contact(atRow: indexPath.row, inSection: indexPath.section) else {
             return UITableViewCell()
         }
+        contactCell.selectionStyle = .none
         contactCell.configure(with: contact)
         contactCell.onCall = { [weak self] in
             guard let phoneNumber = contact.phoneNumber, let self = self else {
@@ -77,6 +78,14 @@ class ContactListViewController: UITableViewController {
             self.onContactAction?(callAction)
         }
         return contactCell
+    }
+    
+    // MARK: - UITableViewDelegate
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard let contact = viewModel.contact(atRow: indexPath.row, inSection: indexPath.section) else {
+            return
+        }
+        onSelectContact?(contact.id)
     }
 
 }

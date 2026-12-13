@@ -39,6 +39,7 @@ final class ContactCell: UITableViewCell {
         content.text = contact.name
         content.secondaryText = contact.phoneNumber
         content.secondaryTextProperties.color = UIColor.secondaryLabel
+        contentConfiguration = content
         accessoryView = contact.phoneNumber == nil ? nil : callButton
     }
     

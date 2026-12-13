@@ -24,4 +24,9 @@ final class AppContainer {
         return ContactListViewController(viewModel: viewModel)
     }
     
+    func createContactDetailViewController(contactID: Int) -> ContactDetailViewController {
+        let viewModel = ContactDetailViewModel(contactID: contactID, contactsStore: contactsStore)
+        return ContactDetailViewController(viewModel: viewModel)
+    }
+    
 }

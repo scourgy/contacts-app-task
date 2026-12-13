@@ -32,10 +32,22 @@ final class AppCoordinator {
             guard let self = self else { return }
             self.perform(action)
         }
+        contactListViewController.onSelectContact = { [weak self] contactID in
+            guard let self = self else { return }
+            self.showContactDetail(contactID: contactID)
+        }
         navigationController.setViewControllers([contactListViewController], animated: false)
     }
     
     // MARK: - Private
+    private func showContactDetail(contactID: Int) {
+        let contactDetailViewController = appContainer.createContactDetailViewController(contactID: contactID)
+        contactDetailViewController.onContactAction = { [weak self] action in
+            self?.perform(action)
+        }
+        navigationController.pushViewController(contactDetailViewController, animated: true)
+    }
+    
     private func perform(_ action: ContactAction) {
         guard let url = action.url else {
             showActionUnavailableAlert()
