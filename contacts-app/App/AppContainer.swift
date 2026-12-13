@@ -20,7 +20,8 @@ final class AppContainer {
     
     // MARK: - Internal
     func createContactListViewController() -> ContactListViewController {
-        return ContactListViewController(style: .plain)
+        let viewModel = ContactListViewModel(contactsStore: contactsStore)
+        return ContactListViewController(viewModel: viewModel)
     }
     
 }

@@ -26,7 +26,9 @@ enum SampleContacts {
         Contact(id: 11, name: "Maria Garcia", phoneType: .mobile, phoneNumber: "+1 202 555 0111", emailType: .home, email: "maria.garcia@example.com"),
         Contact(id: 12, name: "Noah Williams", phoneType: .work, phoneNumber: "+1 202 555 0112", emailType: .work, email: nil),
         Contact(id: 13, name: "Sofia Novak", phoneType: .mobile, phoneNumber: "+1 202 555 0113", emailType: .school, email: "sofia.novak@example.com"),
-        Contact(id: 14, name: "Thomas Andersen", phoneType: .mobile, phoneNumber: nil, emailType: .home, email: "thomas.andersen@example.com")
+        Contact(id: 14, name: "Thomas Andersen", phoneType: .mobile, phoneNumber: nil, emailType: .home, email: "thomas.andersen@example.com"),
+        Contact(id: 15, name: "5ko 5kov", phoneType: .mobile, phoneNumber: "+1 202 555 0113", emailType: .home, email: "5ko@example.com"),
+        Contact(id: 16, name: "Иван Иванов", phoneType: .work, phoneNumber: "+1 202 555 0115", emailType: .school, email: "ivan.ivanov@example.com")
     ]
 
 }
