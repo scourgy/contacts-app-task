@@ -19,11 +19,11 @@ struct Contact: Identifiable, Hashable, Sendable {
 
 // MARK: - Contact label
 protocol ContactLabel: CaseIterable, Hashable, Identifiable, Sendable {
-  var title: String { get }
+    var title: String { get }
 }
 
 extension ContactLabel {
-  var id: Self { self }
+    var id: Self { self }
 }
 
 // MARK: - Phone type

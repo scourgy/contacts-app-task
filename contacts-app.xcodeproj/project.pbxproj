@@ -11,7 +11,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		B4B55DE130CDCFD800D1552B /* Exceptions for "contacts-app" folder in "contacts-app" target */ = {
+		B40568FB30CEC76200EA5995 /* Exceptions for "contacts-app" folder in "contacts-app" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Resources/Info.plist,
@@ -24,7 +24,7 @@
 		B4B55DD130CDCFD600D1552B /* contacts-app */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				B4B55DE130CDCFD800D1552B /* Exceptions for "contacts-app" folder in "contacts-app" target */,
+				B40568FB30CEC76200EA5995 /* Exceptions for "contacts-app" folder in "contacts-app" target */,
 			);
 			path = "contacts-app";
 			sourceTree = "<group>";
@@ -136,7 +136,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "contacts-app/Info.plist";
+				INFOPLIST_FILE = "contacts-app/Resources/Info.plist";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -170,7 +170,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "contacts-app/Info.plist";
+				INFOPLIST_FILE = "contacts-app/Resources/Info.plist";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
