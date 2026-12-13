@@ -6,17 +6,21 @@
 //
 
 import Foundation
+import UIKit
 
 final class AppContainer {
     
+    // MARK: - Variables and constants
+    private let contactsStore: ContactsStoreProtocol
+    
     // MARK: - Lifecycle
     init() {
-        
+        self.contactsStore = ContactsStore(contacts: SampleContacts.all)
     }
     
     // MARK: - Internal
-    func start() {
-        
+    func createContactListViewController() -> ContactListViewController {
+        return ContactListViewController(style: .plain)
     }
     
 }

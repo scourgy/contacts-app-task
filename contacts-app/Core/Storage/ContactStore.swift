@@ -8,7 +8,14 @@
 import Foundation
 import Combine
 
-final class ContactsStore {
+protocol ContactsStoreProtocol {
+
+    var contactsPublisher: AnyPublisher<[Contact], Never> { get }
+    func contact(withID id: Int) -> Contact?
+
+}
+
+final class ContactsStore: ContactsStoreProtocol {
     // MARK: - Variables and constants
     private let subject: CurrentValueSubject<[Contact], Never>
     
@@ -26,7 +33,7 @@ final class ContactsStore {
     }
     
     // MARK: - Internal
-    func contact(withID id: Contact.ID) -> Contact? {
-        contacts.first { $0.id == id }
+    func contact(withID id: Int) -> Contact? {
+        return subject.value.first { $0.id == id }
     }
 }
