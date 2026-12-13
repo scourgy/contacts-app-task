@@ -12,6 +12,9 @@ class ContactListViewController: UITableViewController {
     // MARK: - Dependencies
     private let viewModel: ContactListViewModel
     
+    // MARK: - Callbacks
+    var onContactAction: ((_ action: ContactAction) -> Void)?
+    
     // MARK: - Initialization
     init(viewModel: ContactListViewModel) {
         self.viewModel = viewModel
@@ -27,6 +30,7 @@ class ContactListViewController: UITableViewController {
         super.viewDidLoad()
         view.backgroundColor = .yellow
         setupNavigationItem()
+        setupTableView()
         bindViewModel()
         viewModel.start()
     }
@@ -34,6 +38,10 @@ class ContactListViewController: UITableViewController {
     // MARK: - Setup
     private func setupNavigationItem() {
         title = "Contacts"
+    }
+    
+    private func setupTableView() {
+        tableView.register(ContactCell.self, forCellReuseIdentifier: ContactCell.identifier)
     }
 
     private func bindViewModel() {
@@ -56,7 +64,19 @@ class ContactListViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        return UITableViewCell()
+        let cell = tableView.dequeueReusableCell(withIdentifier: ContactCell.identifier, for: indexPath)
+        guard let contactCell = cell as? ContactCell, let contact = viewModel.contact(atRow: indexPath.row, inSection: indexPath.section) else {
+            return UITableViewCell()
+        }
+        contactCell.configure(with: contact)
+        contactCell.onCall = { [weak self] in
+            guard let phoneNumber = contact.phoneNumber, let self = self else {
+                return
+            }
+            let callAction = ContactAction.call(phoneNumber: phoneNumber)
+            self.onContactAction?(callAction)
+        }
+        return contactCell
     }
 
 }

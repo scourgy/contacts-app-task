@@ -27,8 +27,32 @@ final class AppCoordinator {
     
     // MARK: - Public
     func start() {
-        let viewController = appContainer.createContactListViewController()
-        navigationController.setViewControllers([viewController], animated: false)
+        let contactListViewController = appContainer.createContactListViewController()
+        contactListViewController.onContactAction = { [weak self] action in
+            guard let self = self else { return }
+            self.perform(action)
+        }
+        navigationController.setViewControllers([contactListViewController], animated: false)
+    }
+    
+    // MARK: - Private
+    private func perform(_ action: ContactAction) {
+        guard let url = action.url else {
+            showActionUnavailableAlert()
+            return
+        }
+        UIApplication.shared.open(url) { [weak self] isOpened in
+            guard let self = self else { return }
+            if !isOpened {
+                self.showActionUnavailableAlert()
+            }
+        }
+    }
+
+    private func showActionUnavailableAlert() {
+        let alertController = UIAlertController(title: nil, message: "This action isn't available on this device.", preferredStyle: .alert)
+        alertController.addAction(UIAlertAction(title: "OK", style: .default))
+        navigationController.present(alertController, animated: true)
     }
 }
 
