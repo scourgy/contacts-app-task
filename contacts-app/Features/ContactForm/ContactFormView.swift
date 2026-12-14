@@ -74,19 +74,21 @@ struct ContactFormView: View {
     }
 
     private var phoneSection: some View {
-        Section("Phone") {
+        Section {
             HStack(spacing: StyleConfigurator.mediumSpacing) {
                 ContactLabelPicker(title: "Phone type", selection: $viewModel.phoneType)
                 Divider()
                 TextField("Phone number", text: $viewModel.phoneNumber)
                     .keyboardType(.phonePad)
             }
+        } header: {
+            Text("Phone")
         }
         .frame(height: StyleConfigurator.fieldHeight)
     }
 
     private var emailSection: some View {
-        Section("Email") {
+        Section {
             HStack(spacing: StyleConfigurator.mediumSpacing) {
                 ContactLabelPicker(title: "Email type", selection: $viewModel.emailType)
                 Divider()
@@ -94,6 +96,13 @@ struct ContactFormView: View {
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(TextInputAutocapitalization.never)
                     .autocorrectionDisabled()
+            }
+        } header: {
+            Text("Email")
+        } footer: {
+            if !viewModel.isEmailValid {
+                Text("Enter a valid email address.")
+                    .foregroundStyle(Color.red)
             }
         }
         .frame(height: StyleConfigurator.fieldHeight)

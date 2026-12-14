@@ -35,9 +35,17 @@ final class ContactFormViewModel {
     var nameCounterText: String {
         return "\(name.count)/\(ContactFormViewModel.nameLimit)"
     }
+    
+    var isEmailValid: Bool {
+        let trimmedEmail = trimmed(email)
+        guard !trimmedEmail.isEmpty else {
+            return true
+        }
+        return trimmedEmail.wholeMatch(of: #/[^@\s]+@[^@\s]+\.[^@\s]+/#) != nil
+    }
 
     var canSave: Bool {
-        return !trimmed(name).isEmpty
+        return !trimmed(name).isEmpty && isEmailValid
     }
     
     var canDelete: Bool {

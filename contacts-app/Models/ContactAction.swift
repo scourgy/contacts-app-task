@@ -14,18 +14,26 @@ enum ContactAction {
     case email(address: String)
 
     var url: URL? {
+        var components = URLComponents()
         switch self {
             case .call(let phoneNumber):
-                return URL(string: "tel:\(ContactAction.dialableNumber(from: phoneNumber))")
+                components.scheme = "tel"
+                components.path = ContactAction.dialableNumber(from: phoneNumber)
             case .message(let phoneNumber):
-                return URL(string: "sms:\(ContactAction.dialableNumber(from: phoneNumber))")
+                components.scheme = "sms"
+                components.path = ContactAction.dialableNumber(from: phoneNumber)
             case .email(let address):
-                return URL(string: "mailto:\(address)")
+                components.scheme = "mailto"
+                components.path = address
         }
+        guard !components.path.isEmpty else {
+            return nil
+        }
+        return components.url
     }
 
     private static func dialableNumber(from phoneNumber: String) -> String {
-        return phoneNumber.filter { $0.isNumber || $0 == "+" }
+        return phoneNumber.filter { ($0.isASCII && $0.isNumber) || $0 == "+" }
     }
 
 }
