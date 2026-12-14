@@ -57,6 +57,22 @@ final class ContactFormViewModel {
         }
     }
     
+    var hasChanges: Bool {
+        switch mode {
+            case .add:
+                return !name.isEmpty || !phoneNumber.isEmpty || !email.isEmpty
+            case .edit(let contactID):
+                guard let contact = contactsStore.contact(withID: contactID) else {
+                    return false
+                }
+                return name != contact.name
+                    || phoneType != contact.phoneType
+                    || phoneNumber != (contact.phoneNumber ?? "")
+                    || emailType != contact.emailType
+                    || email != (contact.email ?? "")
+        }
+    }
+    
     // MARK: - Callbacks
     private let onFinish: () -> Void
 

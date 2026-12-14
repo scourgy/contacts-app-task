@@ -14,6 +14,7 @@ struct ContactFormView: View {
     
     // MARK: - Variables and constants
     @State private var isConfirmingDeletion = false
+    @State private var isConfirmingDiscard = false
 
     // MARK: - Body
     var body: some View {
@@ -32,7 +33,18 @@ struct ContactFormView: View {
             .toolbar {
                 ToolbarItem(placement: ToolbarItemPlacement.cancellationAction) {
                     Button("Cancel") {
-                        viewModel.cancel()
+                        if viewModel.hasChanges {
+                            isConfirmingDiscard = true
+                        } else {
+                            viewModel.cancel()
+                        }
+                    }.confirmationDialog("Are you sure you want to discard your changes?", isPresented: $isConfirmingDiscard, titleVisibility: .visible) {
+                        Button("Discard changes", role: .destructive) {
+                            viewModel.cancel()
+                        }
+                        Button("Keep editing", role: .cancel) {
+                            // Do nothing
+                        }
                     }
                 }
                 ToolbarItem(placement: ToolbarItemPlacement.confirmationAction) {
