@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum EmailType {
+enum EmailType: ContactLabel {
     
     case school
     case work

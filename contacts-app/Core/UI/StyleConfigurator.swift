@@ -17,8 +17,10 @@ struct StyleConfigurator {
     
     // Sizing
     static let avatarDiameter: CGFloat = 120.0
+    static let fieldHeight = 34.0
     static let minimumTouchTarget: CGFloat = 44.0
     static let actionButtonHeight: CGFloat = 60.0
+    static let typeColumnWidth: CGFloat = 88.0
     
     // Other
     static let avatarSymbolName = "person.crop.circle.fill"

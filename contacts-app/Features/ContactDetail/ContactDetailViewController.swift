@@ -25,6 +25,7 @@ final class ContactDetailViewController: UIViewController {
     
     // MARK: - Callbacks
     var onContactAction: ((_ action: ContactAction) -> Void)?
+    var onEditContact: ((_ contactID: Int) -> Void)?
     
     // MARK: - Initialization
     init(viewModel: ContactDetailViewModel) {
@@ -39,6 +40,7 @@ final class ContactDetailViewController: UIViewController {
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupNavigationItem()
         setupViews()
         setupLayout()
         bindViewModel()
@@ -46,7 +48,10 @@ final class ContactDetailViewController: UIViewController {
     }
     
     // MARK: - Setup
-
+    private func setupNavigationItem() {
+        navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .edit, target: self, action: #selector(editTapped))
+    }
+    
     private func setupViews() {
         view.backgroundColor = UIColor.systemBackground
 
@@ -116,6 +121,10 @@ final class ContactDetailViewController: UIViewController {
     }
     
     // MARK: - Actions
+    @objc private func editTapped() {
+        onEditContact?(viewModel.contactID)
+    }
+    
     @objc private func callTapped() {
         guard let phoneNumber = viewModel.contact?.phoneNumber else {
             return

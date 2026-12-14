@@ -1,0 +1,97 @@
+//
+//  ContactFormViewModel.swift
+//  contacts-app
+//
+//  Created by Galin Yonchev on 14.12.26.
+//
+
+import Foundation
+import Observation
+
+@Observable
+final class ContactFormViewModel {
+    
+    // MARK: - Dependencies
+    private let mode: ContactFormMode
+    private let contactsStore: ContactsStoreProtocol
+    
+    // MARK: - Variables and constants
+    var name = ""
+    var phoneType = PhoneType.mobile
+    var phoneNumber = ""
+    var emailType = EmailType.home
+    var email = ""
+
+    var title: String {
+        switch mode {
+            case .add:
+                return "New Contact"
+            case .edit:
+                return "Edit Contact"
+        }
+    }
+
+    var canSave: Bool {
+        return !trimmed(name).isEmpty
+    }
+    
+    // MARK: - Callbacks
+    private let onFinish: () -> Void
+
+    // MARK: - Initialization
+    init(mode: ContactFormMode, contactsStore: ContactsStoreProtocol, onFinish: @escaping () -> Void) {
+        self.mode = mode
+        self.contactsStore = contactsStore
+        self.onFinish = onFinish
+        loadContact()
+    }
+
+    // MARK: - Internal
+    func save() {
+        let savedName = trimmed(name)
+        let savedPhoneNumber = optionalText(phoneNumber)
+        let savedEmail = optionalText(email)
+
+        switch mode {
+            case .add:
+                // TODO: - Add mode.
+                print("Add mode in progress.")
+            case .edit(let contactID):
+                let contact = Contact(
+                    id: contactID,
+                    name: savedName,
+                    phoneType: phoneType,
+                    phoneNumber: savedPhoneNumber,
+                    emailType: emailType,
+                    email: savedEmail)
+                contactsStore.updateContact(contact)
+        }
+        onFinish()
+    }
+
+    func cancel() {
+        onFinish()
+    }
+
+    // MARK: - Private
+    private func loadContact() {
+        guard case .edit(let contactID) = mode, let contact = contactsStore.contact(withID: contactID) else {
+            return
+        }
+        name = contact.name
+        phoneType = contact.phoneType
+        phoneNumber = contact.phoneNumber ?? ""
+        emailType = contact.emailType
+        email = contact.email ?? ""
+    }
+
+    private func trimmed(_ text: String) -> String {
+        return text.trimmingCharacters(in: CharacterSet.whitespaces)
+    }
+
+    private func optionalText(_ text: String) -> String? {
+        let trimmedText = trimmed(text)
+        return trimmedText.isEmpty ? nil : trimmedText
+    }
+
+}

@@ -7,6 +7,7 @@
 
 import Foundation
 import UIKit
+import SwiftUI
 
 final class AppContainer {
     
@@ -27,6 +28,11 @@ final class AppContainer {
     func createContactDetailViewController(contactID: Int) -> ContactDetailViewController {
         let viewModel = ContactDetailViewModel(contactID: contactID, contactsStore: contactsStore)
         return ContactDetailViewController(viewModel: viewModel)
+    }
+    
+    func createContactFormViewController(mode: ContactFormMode, onFinish: @escaping () -> Void) -> UIViewController {
+        let viewModel = ContactFormViewModel(mode: mode, contactsStore: contactsStore, onFinish: onFinish)
+        return UIHostingController(rootView: ContactFormView(viewModel: viewModel))
     }
     
 }

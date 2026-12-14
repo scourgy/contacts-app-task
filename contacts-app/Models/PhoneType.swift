@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum PhoneType {
+enum PhoneType: ContactLabel {
     
     case mobile
     case work

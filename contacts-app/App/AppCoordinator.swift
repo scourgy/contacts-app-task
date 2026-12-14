@@ -43,9 +43,22 @@ final class AppCoordinator {
     private func showContactDetail(contactID: Int) {
         let contactDetailViewController = appContainer.createContactDetailViewController(contactID: contactID)
         contactDetailViewController.onContactAction = { [weak self] action in
-            self?.perform(action)
+            guard let self = self else { return }
+            self.perform(action)
+        }
+        contactDetailViewController.onEditContact = { [weak self] contactID in
+            guard let self = self else { return }
+            self.showContactForm(mode: ContactFormMode.edit(contactID: contactID))
         }
         navigationController.pushViewController(contactDetailViewController, animated: true)
+    }
+    
+    private func showContactForm(mode: ContactFormMode) {
+        let viewController = appContainer.createContactFormViewController(mode: mode) { [weak self] in
+            guard let self = self else { return }
+            self.navigationController.dismiss(animated: true)
+        }
+        navigationController.present(viewController, animated: true)
     }
     
     private func perform(_ action: ContactAction) {
