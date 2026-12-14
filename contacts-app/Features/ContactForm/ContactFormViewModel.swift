@@ -66,8 +66,7 @@ final class ContactFormViewModel {
 
         switch mode {
             case .add:
-                // TODO: - Add mode.
-                print("Add mode in progress.")
+                contactsStore.addContact(name: savedName, phoneType: phoneType, phoneNumber: savedPhoneNumber, emailType: emailType, email: savedEmail)
             case .edit(let contactID):
                 let contact = Contact(
                     id: contactID,

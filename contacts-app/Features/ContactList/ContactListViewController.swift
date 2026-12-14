@@ -15,6 +15,7 @@ class ContactListViewController: UITableViewController {
     // MARK: - Callbacks
     var onContactAction: ((_ action: ContactAction) -> Void)?
     var onSelectContact: ((_ contactID: Int) -> Void)?
+    var onAddContact: (() -> Void)?
     
     // MARK: - Initialization
     init(viewModel: ContactListViewModel) {
@@ -38,6 +39,7 @@ class ContactListViewController: UITableViewController {
     // MARK: - Setup
     private func setupNavigationItem() {
         title = "Contacts"
+        navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(addTapped))
     }
     
     private func setupTableView() {
@@ -48,6 +50,11 @@ class ContactListViewController: UITableViewController {
         viewModel.onContactsChange = { [weak self] in
             self?.tableView.reloadData()
         }
+    }
+    
+    // MARK: - Actions
+    @objc private func addTapped() {
+        onAddContact?()
     }
 
     // MARK: - UITableViewDataSource

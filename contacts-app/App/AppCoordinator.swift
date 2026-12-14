@@ -36,6 +36,10 @@ final class AppCoordinator {
             guard let self = self else { return }
             self.showContactDetail(contactID: contactID)
         }
+        contactListViewController.onAddContact = { [weak self] in
+            guard let self = self else { return }
+            self.showContactForm(mode: ContactFormMode.add)
+        }
         navigationController.setViewControllers([contactListViewController], animated: false)
     }
     

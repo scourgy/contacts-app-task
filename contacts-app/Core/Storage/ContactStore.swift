@@ -13,12 +13,14 @@ protocol ContactsStoreProtocol {
     var contactsPublisher: AnyPublisher<[Contact], Never> { get }
     func contact(withID id: Int) -> Contact?
     func updateContact(_ contact: Contact)
+    func addContact(name: String, phoneType: PhoneType, phoneNumber: String?, emailType: EmailType, email: String?)
 
 }
 
 final class ContactsStore: ContactsStoreProtocol {
     // MARK: - Variables and constants
     private let subject: CurrentValueSubject<[Contact], Never>
+    private var nextContactID: Int
     
     var contacts: [Contact] {
         subject.value
@@ -31,11 +33,18 @@ final class ContactsStore: ContactsStoreProtocol {
     // MARK: - Lifecycle
     init(contacts: [Contact] = SampleContacts.all) {
         subject = CurrentValueSubject(contacts)
+        nextContactID = (contacts.map { $0.id }.max() ?? 0) + 1
     }
     
     // MARK: - Internal
     func contact(withID id: Int) -> Contact? {
         return subject.value.first { $0.id == id }
+    }
+    
+    func addContact(name: String, phoneType: PhoneType, phoneNumber: String?, emailType: EmailType, email: String?) {
+        let contact = Contact(id: nextContactID, name: name, phoneType: phoneType, phoneNumber: phoneNumber, emailType: emailType, email: email)
+        nextContactID += 1
+        subject.value.append(contact)
     }
     
     func updateContact(_ contact: Contact) {
