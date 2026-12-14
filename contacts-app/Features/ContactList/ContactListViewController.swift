@@ -48,7 +48,10 @@ class ContactListViewController: UITableViewController {
 
     private func bindViewModel() {
         viewModel.onContactsChange = { [weak self] in
-            self?.tableView.reloadData()
+            guard let self = self else { return }
+            self.tableView.reloadData()
+            self.setNeedsUpdateContentUnavailableConfiguration()
+            
         }
     }
     
@@ -93,6 +96,40 @@ class ContactListViewController: UITableViewController {
             return
         }
         onSelectContact?(contact.id)
+    }
+    
+    override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        guard let contact = viewModel.contact(atRow: indexPath.row, inSection: indexPath.section) else {
+            return nil
+        }
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { [weak self] _, _, completion in
+            self?.confirmDeletion(of: contact, completion: completion)
+        }
+        let configuration = UISwipeActionsConfiguration(actions: [deleteAction])
+        return configuration
+    }
+    
+    private func confirmDeletion(of contact: Contact, completion: @escaping (Bool) -> Void) {
+        let alertController = UIAlertController(title: nil, message: "\(contact.name) will be deleted.", preferredStyle: .actionSheet)
+        alertController.addAction(UIAlertAction(title: "Delete Contact", style: .destructive) { [weak self] _ in
+            self?.viewModel.deleteContact(withID: contact.id)
+            completion(true)
+        })
+        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
+            completion(false)
+        })
+        present(alertController, animated: true)
+    }
+    
+    override func updateContentUnavailableConfiguration(using state: UIContentUnavailableConfigurationState) {
+        guard viewModel.numberOfSections == 0 else {
+            contentUnavailableConfiguration = nil
+            return
+        }
+        var configuration = UIContentUnavailableConfiguration.empty()
+        configuration.text = "No Contacts"
+        configuration.secondaryText = "Tap + to add your first contact."
+        contentUnavailableConfiguration = configuration
     }
 
 }

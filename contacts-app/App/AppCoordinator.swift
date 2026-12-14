@@ -66,6 +66,8 @@ final class AppCoordinator {
             guard let self = self else { return }
             self.navigationController.dismiss(animated: true)
         }
+        viewController.modalPresentationStyle = .fullScreen
+        viewController.isModalInPresentation = true
         navigationController.present(viewController, animated: true)
     }
     

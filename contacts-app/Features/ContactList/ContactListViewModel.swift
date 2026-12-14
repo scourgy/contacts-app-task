@@ -54,6 +54,10 @@ final class ContactListViewModel {
         return contacts[row]
     }
     
+    func deleteContact(withID id: Int) {
+        contactsStore.deleteContact(withID: id)
+    }
+    
     // MARK: - Private
     private func contactSection(at index: Int) -> ContactSection? {
         guard sections.indices.contains(index) else {
@@ -75,7 +79,7 @@ final class ContactListViewModel {
         
         sections = contactsByTitle
             .map { ContactSection(title: $0.key, contacts: $0.value) }
-            .sorted { $0.title < $1.title }
+            .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
         
         if let otherContacts {
             sections.append(ContactSection(title: ContactListViewModel.otherSectionTitle, contacts: otherContacts))
@@ -85,10 +89,12 @@ final class ContactListViewModel {
     }
     
     private func sectionTitle(for contact: Contact) -> String {
-        let foldedName = contact.name.folding(options: String.CompareOptions.diacriticInsensitive, locale: nil)
-        guard let firstCharacter = foldedName.first, firstCharacter.isASCII, firstCharacter.isLetter else {
+        guard let firstCharacter = contact.name.first, firstCharacter.isLetter else {
             return ContactListViewModel.otherSectionTitle
         }
-        return String(firstCharacter).uppercased()
+        let letter = String(firstCharacter)
+        let foldedLetter = letter.folding(options: String.CompareOptions.diacriticInsensitive, locale: nil)
+        let isLatinLetter = foldedLetter.unicodeScalars.allSatisfy { $0.isASCII }
+        return (isLatinLetter ? foldedLetter : letter).uppercased()
     }
 }
