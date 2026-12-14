@@ -57,6 +57,12 @@ struct ContactFormView: View {
         Section {
             TextField("Name", text: $viewModel.name)
                 .textInputAutocapitalization(TextInputAutocapitalization.words)
+                .onChange(of: viewModel.name) {
+                    viewModel.limitName()
+                }
+        } footer: {
+            Text(viewModel.nameCounterText)
+                .frame(maxWidth: CGFloat.infinity, alignment: Alignment.trailing)
         }
         .frame(height: StyleConfigurator.fieldHeight)
     }

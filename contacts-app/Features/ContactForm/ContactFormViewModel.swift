@@ -16,6 +16,7 @@ final class ContactFormViewModel {
     private let contactsStore: ContactsStoreProtocol
     
     // MARK: - Variables and constants
+    static let nameLimit = 50
     var name = ""
     var phoneType = PhoneType.mobile
     var phoneNumber = ""
@@ -29,6 +30,10 @@ final class ContactFormViewModel {
             case .edit:
                 return "Edit Contact"
         }
+    }
+    
+    var nameCounterText: String {
+        return "\(name.count)/\(ContactFormViewModel.nameLimit)"
     }
 
     var canSave: Bool {
@@ -47,6 +52,13 @@ final class ContactFormViewModel {
     }
 
     // MARK: - Internal
+    func limitName() {
+        guard name.count > ContactFormViewModel.nameLimit else {
+            return
+        }
+        name = String(name.prefix(ContactFormViewModel.nameLimit))
+    }
+    
     func save() {
         let savedName = trimmed(name)
         let savedPhoneNumber = optionalText(phoneNumber)
