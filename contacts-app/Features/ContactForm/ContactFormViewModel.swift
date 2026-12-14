@@ -40,6 +40,15 @@ final class ContactFormViewModel {
         return !trimmed(name).isEmpty
     }
     
+    var canDelete: Bool {
+        switch mode {
+            case .add:
+                return false
+            case .edit:
+                return true
+        }
+    }
+    
     // MARK: - Callbacks
     private let onFinish: () -> Void
 
@@ -77,6 +86,14 @@ final class ContactFormViewModel {
                     email: savedEmail)
                 contactsStore.updateContact(contact)
         }
+        onFinish()
+    }
+    
+    func delete() {
+        guard case .edit(let contactID) = mode else {
+            return
+        }
+        contactsStore.deleteContact(withID: contactID)
         onFinish()
     }
 

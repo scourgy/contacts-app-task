@@ -11,6 +11,9 @@ struct ContactFormView: View {
 
     // MARK: - Dependencies
     @Bindable var viewModel: ContactFormViewModel
+    
+    // MARK: - Variables and constants
+    @State private var isConfirmingDeletion = false
 
     // MARK: - Body
     var body: some View {
@@ -20,6 +23,9 @@ struct ContactFormView: View {
                 nameSection
                 phoneSection
                 emailSection
+                if viewModel.canDelete {
+                    deleteSection
+                }
             }
             .navigationTitle(viewModel.title)
             .navigationBarTitleDisplayMode(.inline)
@@ -91,6 +97,20 @@ struct ContactFormView: View {
             }
         }
         .frame(height: StyleConfigurator.fieldHeight)
+    }
+    
+    private var deleteSection: some View {
+        Section {
+            Button("Delete Contact", role: ButtonRole.destructive) {
+                isConfirmingDeletion = true
+            }
+            .frame(maxWidth: CGFloat.infinity, minHeight: StyleConfigurator.fieldHeight)
+            .confirmationDialog("This contact will be deleted.", isPresented: $isConfirmingDeletion, titleVisibility: .visible) {
+                Button("Delete Contact", role: ButtonRole.destructive) {
+                    viewModel.delete()
+                }
+            }
+        }
     }
 
 }

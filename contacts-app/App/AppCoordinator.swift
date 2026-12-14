@@ -54,6 +54,10 @@ final class AppCoordinator {
             guard let self = self else { return }
             self.showContactForm(mode: ContactFormMode.edit(contactID: contactID))
         }
+        contactDetailViewController.onContactDelete = { [weak self] in
+            guard let self = self else { return }
+            self.navigationController.popToRootViewController(animated: true)
+        }
         navigationController.pushViewController(contactDetailViewController, animated: true)
     }
     

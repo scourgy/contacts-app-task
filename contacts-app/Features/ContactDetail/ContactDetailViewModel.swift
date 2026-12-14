@@ -18,6 +18,10 @@ final class ContactDetailViewModel {
     private(set) var contact: Contact?
     private var cancellables = Set<AnyCancellable>()
     
+    // MARK: - Callbacks
+    var onContactChange: ((_ contact: Contact) -> Void)?
+    var onContactDelete: (() -> Void)?
+    
     // MARK: - Initialization
     init(contactID: Int, contactsStore: ContactsStoreProtocol) {
         self.contactID = contactID
@@ -36,6 +40,11 @@ final class ContactDetailViewModel {
     // MARK: - Private
     private func loadContact() {
         contact = contactsStore.contact(withID: contactID)
+        guard let contact else {
+            onContactDelete?()
+            return
+        }
+        onContactChange?(contact)
     }
     
 }

@@ -14,6 +14,7 @@ protocol ContactsStoreProtocol {
     func contact(withID id: Int) -> Contact?
     func updateContact(_ contact: Contact)
     func addContact(name: String, phoneType: PhoneType, phoneNumber: String?, emailType: EmailType, email: String?)
+    func deleteContact(withID id: Int)
 
 }
 
@@ -45,6 +46,10 @@ final class ContactsStore: ContactsStoreProtocol {
         let contact = Contact(id: nextContactID, name: name, phoneType: phoneType, phoneNumber: phoneNumber, emailType: emailType, email: email)
         nextContactID += 1
         subject.value.append(contact)
+    }
+    
+    func deleteContact(withID id: Int) {
+        subject.value.removeAll { $0.id == id }
     }
     
     func updateContact(_ contact: Contact) {

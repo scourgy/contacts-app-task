@@ -26,6 +26,7 @@ final class ContactDetailViewController: UIViewController {
     // MARK: - Callbacks
     var onContactAction: ((_ action: ContactAction) -> Void)?
     var onEditContact: ((_ contactID: Int) -> Void)?
+    var onContactDelete: (() -> Void)?
     
     // MARK: - Initialization
     init(viewModel: ContactDetailViewModel) {
@@ -88,7 +89,12 @@ final class ContactDetailViewController: UIViewController {
     }
 
     private func bindViewModel() {
-        // TODO: - Bind view model when ready.
+        viewModel.onContactChange = { [weak self] contact in
+            self?.show(contact)
+        }
+        viewModel.onContactDelete = { [weak self] in
+            self?.onContactDelete?()
+        }
     }
     
     // MARK: - Private
