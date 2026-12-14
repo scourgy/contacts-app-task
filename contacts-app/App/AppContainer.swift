@@ -14,7 +14,7 @@ final class AppContainer {
     // MARK: - Variables and constants
     private let contactsStore: ContactsStoreProtocol
     
-    // MARK: - Lifecycle
+    // MARK: - Initialization
     init() {
         self.contactsStore = ContactsStore(contacts: SampleContacts.all)
     }

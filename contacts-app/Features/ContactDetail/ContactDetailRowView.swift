@@ -32,6 +32,7 @@ final class ContactDetailRowView: UIStackView {
         valueLabel.text = value
     }
 
+    // MARK: - Private
     private func setupLabels() {
         captionLabel.font = UIFont.preferredFont(forTextStyle: UIFont.TextStyle.subheadline)
         captionLabel.textColor = UIColor.secondaryLabel

@@ -8,6 +8,7 @@
 import Foundation
 
 struct Contact {
+    
     let id: Int
     var name: String
     var phoneType: PhoneType
