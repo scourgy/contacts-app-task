@@ -16,7 +16,7 @@ final class AppContainer {
     
     // MARK: - Initialization
     init() {
-        self.contactsStore = ContactsStore(contacts: SampleContacts.all)
+        self.contactsStore = ContactsStore(persistence: FileContactsPersistence(), initialContacts: SampleContacts.all)
     }
     
     // MARK: - Internal

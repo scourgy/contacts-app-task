@@ -22,6 +22,7 @@ final class ContactsStore: ContactsStoreProtocol {
     // MARK: - Variables and constants
     private let subject: CurrentValueSubject<[Contact], Never>
     private var nextContactID: Int
+    private var cancellables = Set<AnyCancellable>()
     
     var contacts: [Contact] {
         subject.value
@@ -32,9 +33,17 @@ final class ContactsStore: ContactsStoreProtocol {
     }
     
     // MARK: - Lifecycle
-    init(contacts: [Contact] = SampleContacts.all) {
+    init(persistence: ContactsPersistenceProtocol, initialContacts: [Contact] = SampleContacts.all) {
+        let contacts = persistence.loadContacts() ?? initialContacts
         subject = CurrentValueSubject(contacts)
         nextContactID = (contacts.map { $0.id }.max() ?? 0) + 1
+        
+        subject
+            .dropFirst()
+            .sink { contacts in
+                persistence.saveContacts(contacts)
+            }
+            .store(in: &cancellables)
     }
     
     // MARK: - Internal

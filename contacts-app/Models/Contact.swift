@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Contact {
+struct Contact: Codable {
     
     let id: Int
     var name: String
